@@ -265,7 +265,8 @@ namespace Confuser.Renamer {
 		}
 
 		public string RandomName() {
-			return RandomName(RenameMode.Unicode);
+			// .NET 10 rejects the Unicode charset (+RTL mark) in injected helper names (BadImageFormatException on LoadFromStream); Letters stays valid.
+			return RandomName(RenameMode.Letters);
 		}
 
 		public string RandomName(RenameMode mode) {
